@@ -1,0 +1,154 @@
+:root {
+  --ink: #102027;
+  --paper: #f8f7f2;
+  --aqua: #0fa3b1;
+  --mint: #2ec4b6;
+  --coral: #ff6b6b;
+  --sun: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #e8fff8 0%, transparent 40%),
+    radial-gradient(circle at 95% 90%, #fff2d1 0%, transparent 35%),
+    linear-gradient(145deg, #e8f5ff 0%, #f8f7f2 55%, #f5f2ff 100%);
+  color: var(--ink);
+}
+
+.layout {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(16, 32, 39, 0.12);
+  border-radius: 14px;
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  margin: 0.5rem 0 1rem;
+  color: rgba(16, 32, 39, 0.8);
+}
+
+label {
+  display: block;
+  margin-top: 0.85rem;
+  font-weight: 600;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+select {
+  width: 100%;
+  margin-top: 0.35rem;
+  border: 1px solid rgba(16, 32, 39, 0.2);
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.wifi-meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(16, 32, 39, 0.76);
+}
+
+.buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.7rem;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--sun);
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.legend {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(16, 32, 39, 0.25);
+}
+
+.legend p {
+  margin: 0.35rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.connected {
+  background: var(--mint);
+}
+
+.weak {
+  background: var(--sun);
+}
+
+.offline {
+  background: var(--coral);
+}
+
+.sim-wrap {
+  min-height: 76vh;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(16, 32, 39, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-wrap {
+    min-height: 60vh;
+  }
+}

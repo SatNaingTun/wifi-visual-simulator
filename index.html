@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WiFi Visual Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>WiFi Visual Simulator</h1>
+      <p class="subtitle">Interactive network view with moving clients and live signal quality.</p>
+
+      <label for="clientCount">Clients: <span id="clientCountValue">12</span></label>
+      <input id="clientCount" type="range" min="3" max="40" value="12">
+
+      <label for="wifiType">WiFi Type</label>
+      <select id="wifiType">
+        <option value="n">802.11n (WiFi 4 - 2.4 GHz)</option>
+        <option value="ac">802.11ac (WiFi 5 - 5 GHz)</option>
+        <option value="ax" selected>802.11ax (WiFi 6 - 5/6 GHz)</option>
+      </select>
+      <p class="wifi-meta" id="wifiMeta">Balanced range and high throughput.</p>
+
+      <label for="radius">Router Radius: <span id="radiusValue">220</span> px</label>
+      <input id="radius" type="range" min="100" max="360" value="220">
+
+      <label for="speed">Client Speed: <span id="speedValue">1.0</span>x</label>
+      <input id="speed" type="range" min="1" max="30" value="10">
+
+      <div class="buttons">
+        <button id="toggle">Pause</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <div class="legend">
+        <p><span class="dot connected"></span> Connected client</p>
+        <p><span class="dot weak"></span> Weak signal</p>
+        <p><span class="dot offline"></span> Out of range</p>
+      </div>
+    </section>
+
+    <section class="sim-wrap">
+      <canvas id="simCanvas"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
